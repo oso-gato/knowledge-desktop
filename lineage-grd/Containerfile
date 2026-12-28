@@ -135,8 +135,8 @@ RUN chmod 0755 /usr/local/libexec/kd-vendor-repos.sh && /usr/local/libexec/kd-ve
     && rm -f /usr/local/libexec/kd-vendor-repos.sh
 
 # Obsidian (class-c): the URL + sha256 are the pin; a hash mismatch FAILS the build (fail-closed).
-ARG OBSIDIAN_VERSION=1.12.7
-ARG OBSIDIAN_SHA256=fcbe08b111d9c1fdb09b9c08952b06e1c829c62163eba2584c4b4ec859be079d
+ARG OBSIDIAN_VERSION=1.16.2
+ARG OBSIDIAN_SHA256=22c9fb2747ce7c960e030087cc3d6fc2a1e4402a09fdb82ec131485a348527bd
 ADD https://github.com/obsidianmd/obsidian-releases/releases/download/v${OBSIDIAN_VERSION}/obsidian-${OBSIDIAN_VERSION}.tar.gz /tmp/obsidian.tar.gz
 RUN set -eo pipefail \
     && echo "${OBSIDIAN_SHA256}  /tmp/obsidian.tar.gz" | sha256sum -c - \
